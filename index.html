@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Путеводитель по Лиде — Сердце Средневековья</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a2a3a;
+            --accent: #c5a059;
+            --text: #2d3436;
+            --light-bg: #fdfdfd;
+            --shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            background-color: var(--light-bg);
+            line-height: 1.7;
+        }
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li { margin-left: 30px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 400;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Шапка */
+        header {
+            height: 80vh;
+            background: linear-gradient(rgba(26, 42, 58, 0.7), rgba(26, 42, 58, 0.7)), 
+                        url('https://placehold.co/1920x1080/1a2a3a/1a2a3a') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Контентные секции */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .section-intro {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .section-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .landmark {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 150px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .landmark.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .landmark:nth-child(even) {
+            direction: rtl;
+        }
+
+        .landmark:nth-child(even) .landmark-text {
+            direction: ltr;
+        }
+
+        .landmark-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .landmark-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        .landmark-image-wrapper {
+            position: relative;
+        }
+
+        .landmark-img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Карта */
+        .map-section {
+            background: #f4f4f4;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .map-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        /* Подвал */
+        footer {
+            padding: 80px 20px;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .qr-box {
+            background: white;
+            padding: 20px;
+            display: inline-block;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .qr-box img { width: 150px; }
+        .qr-box p { color: #888; font-size: 0.8rem; margin-top: 10px; text-transform: uppercase; }
+
+        /* Мобильность */
+        @media (max-width: 900px) {
+            .landmark {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin-bottom: 80px;
+            }
+            .landmark:nth-child(even) { direction: ltr; }
+            .landmark-img { height: 300px; }
+            nav { flex-direction: column; }
+            .nav-links { margin-top: 15px; }
+            .nav-links li { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">LIDA GUIDE</div>
+        <ul class="nav-links">
+            <li><a href="#route">Маршрут</a></li>
+            <li><a href="#map">Карта</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Добро пожаловать в Лиду!</h1>
+        <p>Город королей, легенд и живой истории</p>
+    </header>
+
+    <div class="container" id="route">
+        <div class="section-intro">
+            <h2>Ваш идеальный маршрут</h2>
+            <p>Мы подготовили подробный гид по самым значимым местам города.</p>
+        </div>
+
+        <section class="landmark">
+            <div class="landmark-text">
+                <h3>Лидский замок</h3>
+                <p>Возведенный в 1323 году по приказу великого князя Гедимина, Лидский замок стал частью оборонительной линии против крестоносцев. Это единственный в Беларуси замок-кастель, сохранивший свой суровый средневековый облик.</p>
+                <p>Стены толщиной в 2 метра и две величественные башни помнят роскошные королевские пиры, включая свадьбу 71-летнего короля Ягайло и 17-летней Софьи Гольшанской. Сегодня это живой музей: в его дворе проходят рыцарские турниры, а в залах можно увидеть археологические находки, найденные прямо здесь при раскопках.</p>
+            </div>
+            <div class="landmark-image-wrapper">
+                <img src="images/castle.jpg" alt="Лидский замок" class="landmark-img">
+            </div>
+        </section>
+
+        <section class="landmark">
+            <div class="landmark-text">
+                <h3>Памятник князю Гедимину</h3>
+                <p>Этот величественный монумент был торжественно открыт в 2019 году и сразу стал новым символом города. Бронзовая конная статуя высотой 6 метров изображает основателя города в парадных доспехах.</p>
+                <p>Авторы скульптуры (С. Оганов и О. Нечай) запечатлели князя в момент триумфа. Надпись на постаменте гласит «Гедимин — основатель Лиды». Памятник расположен идеально: на фоне суровых стен замка, что создает полное ощущение погружения в эпоху Великого Княжества Литовского.</p> 
+            </div>
+            <div class="landmark-image-wrapper">
+                <img src="images/gedymin.jpg" alt="Памятник Гедимину" class="landmark-img">
+            </div>
+        </section>
+
+        <section class="landmark">
+            <div class="landmark-text">
+                <h3>Крестовоздвиженский костел</h3>
+                <p>Жемчужина «виленского» барокко, построенная в 1770 году по проекту знаменитого архитектора Иоганна Кристофа Глаубица. Храм изящен, светел и кажется невесомым, несмотря на свой почтенный возраст.</p>
+                <p>Внутри вы увидите уникальную лепнину и фресковую роспись сводов. Главная святыня — икона Божьей Матери с Младенцем (Матерь Божья Ружанцовая), привезенная в Лиду еще в XIV веке первыми францисканцами. Это место тишины и невероятной эстетики, сохранившееся практически в первозданном виде.</p>
+            </div>
+            <div class="landmark-image-wrapper">
+                <img src="images/kostel.jpg" alt="Костел" class="landmark-img">
+            </div>
+        </section>
+
+        <section class="landmark">
+            <div class="landmark-text">
+                <h3>Собор Святого Архангела Михаила</h3>
+                <p>Монументальный собор в стиле классицизма, построенный в 1797 году. Его история драматична: изначально это был костел при монастыре пиаров, где работала одна из лучших школ того времени. В середине XIX века храм был передан православной церкви.</p>
+                <p>Храм имеет редкую для региона форму ротонды-креста с массивным куполом. Его строгие формы и колонны напоминают античную архитектуру. Внутри собор поражает масштабом и спокойным величием, являясь духовным центром современной Лиды.</p>
+            </div>
+            <div class="landmark-image-wrapper">
+                <img src="images/sobor.jpg" class="landmark-img">
+            </div>
+        </section>
+
+        <section class="landmark">
+            <div class="landmark-text">
+                <h3>Лидский историко-художественный музей</h3>
+                <p>Если вы хотите понять, как менялась Лида от эпохи мезолита до наших дней — вам сюда. Музей обладает внушительной коллекцией (более 40 000 предметов), включая редкие монеты ВКЛ, старинное оружие и предметы быта лидчан разных веков.</p>
+                <p>Особенно интересны экспозиции, посвященные быту горожан XIX века и богатой природе Лидского края. Музей часто проводит интерактивные программы и ночные экскурсии, превращая скучное изучение истории в увлекательное приключение.</p>
+            </div>
+            <div class="landmark-image-wrapper">
+                <img src="images/museum.jpg" alt="Музей" class="landmark-img">
+            </div>
+        </section>
+
+        <section class="landmark">
+            <div class="landmark-text">
+                <h3>Музей Лидского бровара</h3>
+                <p>Лида и пиво — неразделимые понятия. Завод, основанный в 1876 году мещанином Носелем Пупко, не прекращал работу даже в годы мировых войн. Музей расположен в историческом здании варочного цеха.</p>
+                <p>Здесь вы пройдете путь от ручного производства до современных технологий. В экспозиции — старинные этикетки, уникальные бутылки ручного литья и интерактивные зоны. Кульминация экскурсии — дегустация в стильном баре, где можно оценить мастерство лидских пивоваров, соблюдающих традиции уже полтора века.</p>
+            </div>
+            <div class="landmark-image-wrapper">
+                <img src="images/beer.jpg" alt="Бровар" class="landmark-img">
+            </div>
+        </section>
+    </div>
+
+    <section class="map-section" id="map">
+        <h2>Маршрут на карте</h2>
+        <p>Все точки расположены в пешей доступности друг от друга.</p>
+        <div class="map-container">
+            <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://www.openstreetmap.org/export/embed.html?bbox=25.292134284973148%2C53.88607186950294%2C25.31307697296143%2C53.89662198038755&amp;layer=mapnik&amp;marker=53.89134%2C25.30260"></iframe>
+        </div>
+        <p><small><a href="https://www.google.com/maps/dir/Лидский+замок,+Lida/Памятник+Гедимину/Костел+Воздвижения+Святого+Креста/Собор+Святого+Архангела+Михаила/Лидский+историко-художественный+музей/Лидское+пиво" target="_blank" style="color: var(--accent);">Открыть маршрут в Google Maps</a></small></p>
+    </section>
+
+    <footer>
+        <h2>Приятного путешествия по Лиде!</h2>
+        <div class="qr-box">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://visit-lida.com" alt="QR Code">
+            <p>Маршрут в твоем телефоне</p>
+        </div>
+    </footer>
+
+    <script>
+        /* Анимация появления */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.landmark').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
